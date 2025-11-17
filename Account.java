@@ -18,5 +18,4 @@ public interface Account
 
     //login method
     public void login(String phoneNumber, String password);
-    
 }
