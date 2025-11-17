@@ -1,3 +1,5 @@
+package src;
+
 public interface Account
 {
     //attributes
@@ -8,14 +10,14 @@ public interface Account
     boolean managerStatus = false;
 
     //CreateAccount method
-    public void createAccount(String phoneNumber, String password, String name, boolean employeeStatus, boolean managerStatus);
+    public void createAccount(String phoneNumber, String password, String name);
 
     //changeUsername method
-    public void changeUsername(String phoneNumber);
+    void changeUsername(String phoneNumber);
 
     //changePassword method
-    public void changePassword(String password);
+    void changePassword(String password);
 
     //login method
-    public void login(String phoneNumber, String password);
+    void login(String phoneNumber, String password);
 }
