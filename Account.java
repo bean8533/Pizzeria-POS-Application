@@ -1,17 +1,22 @@
-public class Account
+public interface Account
 {
-    private String phoneNumber;
-    private String password;
-    private String name;
-    private boolean employeeStatus;
-    private boolean managerStatus;
+    //attributes
+    String phoneNumber = null;
+    String password = null;
+    String name = null;
+    boolean employeeStatus = false;
+    boolean managerStatus = false;
 
-    public Account(String phoneNumber, String password, String name, boolean employeeStatus, boolean managerStatus)
-    {
-        this.phoneNumber = phoneNumber;
-        this.password = password;
-        this.name = name;
-        this.employeeStatus = employeeStatus;
-        this.managerStatus = managerStatus;
-    }
+    //CreateAccount method
+    public void createAccount(String phoneNumber, String password, String name, boolean employeeStatus, boolean managerStatus);
+
+    //changeUsername method
+    public void changeUsername(String phoneNumber);
+
+    //changePassword method
+    public void changePassword(String password);
+
+    //login method
+    public void login(String phoneNumber, String password);
+    
 }
