@@ -4,6 +4,7 @@ public class MenuItem {
 
     // Attributes
 
+    private String name;
     private String description;
     private String menuSection;
     private ArrayList<String> ingredients;
@@ -15,7 +16,8 @@ public class MenuItem {
 
     // Constructor
 
-    public MenuItem(String description, String menuSection, ArrayList<String> ingredients, boolean status, double price, String image) {
+    public MenuItem(String name, String description, String menuSection, ArrayList<String> ingredients, boolean status, double price, String image) {
+        this.name = name;
         this.description = description;
         this.menuSection = menuSection;
         this.ingredients = ingredients;
@@ -25,6 +27,10 @@ public class MenuItem {
     }
 
     // Setters
+
+    public void setName(String name) {
+        this.name = name;
+    }
 
     public void setDescription(String description) {
         this.description = description;
@@ -51,6 +57,10 @@ public class MenuItem {
     }
 
     // Getters
+
+    public String getName() {
+        return name;
+    }
 
     public String getDescription() {
         return description;
