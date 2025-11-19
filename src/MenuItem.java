@@ -4,85 +4,85 @@ public class MenuItem {
 
     // Attributes
 
-    private String name;
-    private String description;
+    private String itemName;
+    private String itemDescription;
     private String menuSection;
-    private ArrayList<String> ingredients;
-    private boolean status;
-    private double price;
-    private String image;
+    private ArrayList<String> itemIngredients;
+    private boolean itemStatus;
+    private double itemPrice;
+    private String itemImage;
 
     // Methods
 
     // Constructor
 
-    public MenuItem(String name, String description, String menuSection, ArrayList<String> ingredients, boolean status, double price, String image) {
-        this.name = name;
-        this.description = description;
+    public MenuItem(String itemName, String itemDescription, String menuSection, ArrayList<String> itemIngredients, boolean itemStatus, double itemPrice, String itemImage) {
+        this.itemName = itemName;
+        this.itemDescription = itemDescription;
         this.menuSection = menuSection;
-        this.ingredients = ingredients;
-        this.status = status;
-        this.price = price;
-        this.image = image;
+        this.itemIngredients = itemIngredients;
+        this.itemStatus = itemStatus;
+        this.itemPrice = itemPrice;
+        this.itemImage = itemImage;
     }
 
     // Setters
 
-    public void setName(String name) {
-        this.name = name;
+    public void setItemName(String itemName) {
+        this.itemName = itemName;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setItemDescription(String itemDescription) {
+        this.itemDescription = itemDescription;
     }
 
     public void setMenuSection(String menuSection) {
         this.menuSection = menuSection;
     }
 
-    public void setIngredients(ArrayList<String> ingredients) {
-        this.ingredients = ingredients;
+    public void setItemIngredients(ArrayList<String> itemIngredients) {
+        this.itemIngredients = itemIngredients;
     }
 
-    public void setStatus(boolean status) {
-        this.status = status;
+    public void setItemStatus(boolean itemStatus) {
+        this.itemStatus = itemStatus;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void setItemPrice(double itemPrice) {
+        this.itemPrice = itemPrice;
     }
 
-    public void setImage(String image) {
-        this.image = image;
+    public void setItemImage(String itemImage) {
+        this.itemImage = itemImage;
     }
 
     // Getters
 
-    public String getName() {
-        return name;
+    public String getItemName() {
+        return itemName;
     }
 
-    public String getDescription() {
-        return description;
+    public String getItemDescription() {
+        return itemDescription;
     }
 
     public String getMenuSection() {
         return menuSection;
     }
 
-    public ArrayList<String> getIngredients() {
-        return ingredients;
+    public ArrayList<String> getItemIngredients() {
+        return itemIngredients;
     }
 
-    public boolean isStatus() {
-        return status;
+    public boolean isItemStatus() {
+        return itemStatus;
     }
 
-    public double getPrice() {
-        return price;
+    public double getItemPrice() {
+        return itemPrice;
     }
 
-    public String getImage() {
-        return image;
+    public String getItemImage() {
+        return itemImage;
     }
 }

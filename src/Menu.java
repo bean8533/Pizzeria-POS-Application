@@ -23,9 +23,9 @@ public class Menu {
 
     // Getters
 
-    public MenuItem getMenuItem(String name) {
+    public MenuItem getMenuItem(String itemName) {
         for (MenuItem menuItem : menuItems) {
-            if (menuItem.getName().equals(name)) {
+            if (menuItem.getItemName().equals(itemName)) {
                 return menuItem;
             }
         }
@@ -33,11 +33,11 @@ public class Menu {
         return null;
     }
 
-    public ArrayList<MenuItem> getMenuItemsBySection(String section) {
+    public ArrayList<MenuItem> getMenuItemsBySection(String sectionName) {
         ArrayList<MenuItem> menuItemsInSection = new ArrayList<>();
 
         for (MenuItem menuItem : menuItems) {
-            if (menuItem.getName().equals(section)) {
+            if (menuItem.getItemName().equals(sectionName)) {
                 menuItemsInSection.add(menuItem);
             }
         }
