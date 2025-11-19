@@ -13,10 +13,11 @@ public class ReviewOrder extends JFrame
     private JLabel ReviewOrderTitle;
     private JLabel CustomerOrder;
     private JLabel CustomerOrderPrices;
-    private JButton CashButton;
-    private JButton CreditCardButton;
     private JButton AddCardButton;
+    private JButton CreditCardButton;
+    private JButton CashButton;
     private JLabel PaymentText;
+    private JButton backToCartButton;
 
     JFrame frame;
     JLabel logo;
@@ -56,14 +57,14 @@ public class ReviewOrder extends JFrame
 
         // Customer Order List
 
-        // Sample Customer Order
+        // Sample Customer Order Hardcoded
         ArrayList<String> sampleOrder = new ArrayList<String>();
         sampleOrder.add("Pepperoni Pizza");
         sampleOrder.add("Coke");
         sampleOrder.add("Cookie");
         sampleOrder.add("Water");
 
-        // Sample Order Prices
+        // Sample Order Prices Hardcoded
         ArrayList<String> samplePrices = new ArrayList<String>();
         samplePrices.add("$14.00");
         samplePrices.add("$2.50");
