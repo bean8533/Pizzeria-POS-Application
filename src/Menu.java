@@ -3,13 +3,15 @@ import java.util.ArrayList;
 public class Menu {
 
     // Attributes
-    ArrayList<MenuItem> menuItems = new ArrayList<>();
+    ArrayList<MenuItem> menuItems;
 
     // Methods
 
     // Constructor
 
-    public Menu() {}
+    public Menu() {
+        menuItems = new ArrayList<>();
+    }
 
     // Setters
 
