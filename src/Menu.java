@@ -23,7 +23,25 @@ public class Menu {
 
     // Getters
 
-    public ArrayList<MenuItem> getMenuItems() {
-        return menuItems;
+    public MenuItem getMenuItem(String name) {
+        for (MenuItem menuItem : menuItems) {
+            if (menuItem.getName().equals(name)) {
+                return menuItem;
+            }
+        }
+
+        return null;
+    }
+
+    public ArrayList<MenuItem> getMenuItemsBySection(String section) {
+        ArrayList<MenuItem> menuItemsInSection = new ArrayList<>();
+
+        for (MenuItem menuItem : menuItems) {
+            if (menuItem.getName().equals(section)) {
+                menuItemsInSection.add(menuItem);
+            }
+        }
+
+        return menuItemsInSection;
     }
 }
