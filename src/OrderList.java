@@ -18,20 +18,13 @@ public class OrderList {
 
     // Setters
 
-    public void addCurrentOrder(Order order) {
+    public void addOrder(Order order) {
         currentOrders.add(order);
     }
 
-    public void removeCurrentOrder(Order order) {
-        currentOrders.remove(order);
-    }
-
-    public void addPastOrder(Order order) {
+    public void archiveOrder(Order order) {
         pastOrders.add(order);
-    }
-
-    public void removePastOrder(Order order) {
-        pastOrders.remove(order);
+        currentOrders.remove(order);
     }
 
     // Getters
