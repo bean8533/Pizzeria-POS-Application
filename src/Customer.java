@@ -1,36 +1,54 @@
-package src;
+public class Customer implements Account {
 
-public class Customer implements Account
-{
-    //attributes
-    String phoneNumber = null;
-    String password = null;
-    String name = null;
-    boolean employeeStatus = false;
-    boolean managerStatus = false;
+  // Class Attributes
+  private string phoneNumber;
+  private String password;
+  private String name;
 
-    //CreateAccount method
-    public void createAccount(String phoneNumber, String password, String name) {
-        this.phoneNumber = phoneNumber;
-        this.password = password;
-        this.name = name;
-        this.employeeStatus = false;
-        this.managerStatus = false;
+  public Customer(String phoneNumber, String password, String name) {
+    this.phoneNumber = phoneNumber;
+    this.password = password;
+    this.name = name;
+  }
+
+  @Override
+  public void createAccount(String phoneNumber, String password, String name) {
+      this.phoneNumber = phoneNumber;
+      this.password = password;
+      this.name = name;
+
+      AccountDatabase.saveAccount(this);
+  }
+
+  @Override
+  public void changeUsername(String phoneNumber) {
+      this.phoneNumber = phoneNumber;
     }
 
-    //changeUsername method
-    public void changeUsername(String phoneNumber) {
-        this.password = password;
-    }
-
-    //changePassword method
+    @Override
     public void changePassword(String password) {
-        this.password = password;
+      this.password = password;
     }
 
-    //login method
+    @Override
     public void login(String phoneNumber, String password) {
-        //unfinished
+        // optional 
     }
 
+    public String getPhoneNumber() { 
+      return phoneNumber; 
+    }
+  
+    public String getPassword() { 
+      return password; 
+    }
+  
+    public String getName() { 
+      return name; 
+    }
+  
+    @Override
+    public String toString() {
+        return phoneNumber + "," + password + "," + name;
+    }
 }
