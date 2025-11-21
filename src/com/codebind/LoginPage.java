@@ -5,6 +5,9 @@ import com.sun.tools.javac.Main;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 
 public class LoginPage extends JFrame {
 JPanel cards;
@@ -14,6 +17,8 @@ JPanel cards;
     private JButton LoginButton;
     private JLabel PasswordIncorrect;
     private JButton SignUpButton;
+
+    private final File databaseFile = new File("database/accounts.txt");
 
     public LoginPage(){
         setTitle("Login");
@@ -26,10 +31,21 @@ JPanel cards;
                 //method that will check passwords, determine if password is part of database, then load next page or set password incorrect's visibility to true.
                 String inputUsername = UsernameField.getName();
                 String Password = new String(PasswordField.getPassword());
-                PasswordIncorrect.setVisible(true);
-                setVisible(false);
+                
+                // Check login credentials
+                if (validateLogin(inputPhone, inputPassword)) {
+                    PasswordIncorrect.setVisible(false);
+                    setVisible(false);
+                    // TODO: Go to the next page in program
+                    JOptionPane.showMessageDialog(null, "Login Successful!");
+                } 
+                else {
+                    PasswordIncorrect.setVisible(true);
+                    pack();
+                }
             }
         });
+        
         SignUpButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -40,5 +56,28 @@ JPanel cards;
             }
         });
         setVisible(true);
+    }
+
+    private boolean validateLogin(String phone, String password) {
+        try (BufferedReader br = new BufferedReader(new FileReader(databaseFile))) {
+            String line;
+
+            while ((line = br.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts.length >= 2) {
+                    String storedPhone = parts[0];
+                    String storedPassword = parts[1];
+
+                    if (storedPhone.equals(phone) && storedPassword.equals(password)) {
+                        return true; // login success
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false; // if no match found
     }
 }
