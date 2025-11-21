@@ -1,3 +1,5 @@
+package src;
+
 import com.codebind.LoginPage;
 import com.codebind.SignupPage;
 
