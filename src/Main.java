@@ -10,7 +10,6 @@ import java.awt.*;
 // then press Enter. You can now see whitespace characters in your code.
 public class Main {
 
-    public static JPanel cards;
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {

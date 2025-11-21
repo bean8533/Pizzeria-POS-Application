@@ -6,7 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="2bef90e4-97b2-4ae2-8442-2abc95250bd3" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Account.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Account.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/AccountDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/AccountDatabase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Customer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Customer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/codebind/LoginPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/codebind/LoginPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/codebind/SignupPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/com/codebind/SignupPage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,6 +45,9 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "last_opened_file_path": "C:/Users/1rea1/Desktop/softwareProj2/Sprint2",
     "onboarding.tips.debug.path": "C:/Users/1rea1/Desktop/softwareProj/Sprint2/src/Main.java",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
     "settings.editor.selected.configurable": "preferences.pluginManager"
   }
 }]]></component>

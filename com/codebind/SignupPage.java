@@ -45,7 +45,7 @@ public class SignupPage extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 removeAll();
                 setVisible(false);
-                LoginPage loginPage = new LoginPage();
+                com.codebind.LoginPage loginPage = new com.codebind.LoginPage();
                 loginPage.setVisible(true);
             }
         });
@@ -96,7 +96,7 @@ public class SignupPage extends JFrame {
                 // Optionally redirect to login automatically
                 JOptionPane.showMessageDialog(null, "Account created successfully!");
                 setVisible(false);
-                new LoginPage().setVisible(true);
+                new com.codebind.LoginPage().setVisible(true);
             }
         });
     }

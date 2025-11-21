@@ -1,3 +1,7 @@
+package src;
+
+import src.Customer;
+
 import java.io.*;
 
 public class AccountDatabase {

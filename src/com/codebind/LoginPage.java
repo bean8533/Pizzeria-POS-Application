@@ -29,11 +29,11 @@ JPanel cards;
             @Override
             public void actionPerformed(ActionEvent e) {
                 //method that will check passwords, determine if password is part of database, then load next page or set password incorrect's visibility to true.
-                String inputUsername = UsernameField.getName();
+                String inputUsername = UsernameField.getText();
                 String Password = new String(PasswordField.getPassword());
                 
                 // Check login credentials
-                if (validateLogin(inputPhone, inputPassword)) {
+                if (validateLogin(inputUsername, Password)) {
                     PasswordIncorrect.setVisible(false);
                     setVisible(false);
                     // TODO: Go to the next page in program
@@ -51,7 +51,7 @@ JPanel cards;
             public void actionPerformed(ActionEvent e) {
                 removeAll();
                 setVisible(false);
-                SignupPage signupPage = new SignupPage();
+                com.codebind.SignupPage signupPage = new com.codebind.SignupPage();
                 signupPage.setVisible(true);
             }
         });
@@ -69,7 +69,6 @@ JPanel cards;
                 if (parts.length >= 2) {
                     String storedPhone = parts[0];
                     String storedPassword = parts[1];
-
                     if (storedPhone.equals(phone) && storedPassword.equals(password)) {
                         return true; // login success
                     }

@@ -1,7 +1,11 @@
+package src;
+
+import src.Account;
+
 public class Customer implements Account {
 
   // Class Attributes
-  private string phoneNumber;
+  private String phoneNumber;
   private String password;
   private String name;
 
