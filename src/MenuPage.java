@@ -3,8 +3,6 @@ import java.awt.*;
 import java.io.File;
 
 public class MenuPage extends JPanel {
-    JPanel bannerPanel = new JPanel(); // Banner
-
     JPanel sectionsPanel = new JPanel(); // Sections selection
 
     JPanel menuPanel = new JPanel();
@@ -27,56 +25,7 @@ public class MenuPage extends JPanel {
         menuPanel.setBackground(Color.white);
         menuPanel.setLayout(new BorderLayout());
 
-
-
-        // Banner pane
-        bannerPanel.setBackground(Theme.primaryTan);
-        bannerPanel.setLayout(new BorderLayout());
-        bannerPanel.setPreferredSize(new Dimension(0, 120));
-
-        // Logo
-        JLabel logoLabel = new JLabel();
-        Image image = Assets.logo.getImage();
-        Image newimg = image.getScaledInstance(192, 108,  java.awt.Image.SCALE_SMOOTH);
-        ImageIcon logo = new ImageIcon(newimg);
-
-        logoLabel.setIcon(logo);
-        logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        bannerPanel.add(logoLabel, BorderLayout.CENTER);
-
-        // Cart
-        JLabel cartLabel = new JLabel();
-        image = Assets.cartIcon.getImage();
-        newimg = image.getScaledInstance(119, 72,  java.awt.Image.SCALE_SMOOTH);
-        ImageIcon cartIcon = new ImageIcon(newimg);
-
-        cartLabel.setIcon(cartIcon);
-        cartLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 20));
-        bannerPanel.add(cartLabel, BorderLayout.EAST);
-
-        cartLabel.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent e) {
-                // TODO: Take to cart
-            }
-        });
-
-        // Home
-        JLabel homeLabel = new JLabel();
-        image = Assets.homeIcon.getImage();
-        newimg = image.getScaledInstance(72, 72,  java.awt.Image.SCALE_SMOOTH);
-        ImageIcon homeIcon = new ImageIcon(newimg);
-
-        homeLabel.setIcon(homeIcon);
-        homeLabel.setBorder(BorderFactory.createEmptyBorder(0, 30, 0, 0));
-        bannerPanel.add(homeLabel, BorderLayout.WEST);
-
-        homeLabel.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent e) {
-                // TODO: Take to homepage
-            }
-        });
-
-
+        JPanel bannerPanel = Main.bannerPanel();
 
         // Sections pane
         sectionsPanel.setBackground(Color.white);
@@ -211,10 +160,13 @@ public class MenuPage extends JPanel {
 
         JLabel pizzaRequiredLabel = new JLabel("All Fields marked * are required");
 
-        image = Assets.errorIcon.getImage();
-        newimg = image.getScaledInstance(40, 40,  java.awt.Image.SCALE_SMOOTH);
+        Image image = Assets.errorIcon.getImage();
+        Image newimg = image.getScaledInstance(40, 40,  java.awt.Image.SCALE_SMOOTH);
         ImageIcon errorIcon = new ImageIcon(newimg);
 
+        image = Assets.logo.getImage();
+        newimg = image.getScaledInstance(192, 108,  java.awt.Image.SCALE_SMOOTH);
+        ImageIcon logo = new ImageIcon(newimg);
         pizzaRequiredLabel.setIcon(logo);
         pizzaRequiredLabel.setIcon(errorIcon);
 
@@ -257,11 +209,11 @@ public class MenuPage extends JPanel {
         drinksGrid.setBackground(Theme.primaryTan);
         drinksGrid.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
 
-        drinksGrid.add(UIBuilder.createItemPanel("Coke", "$2.50", Assets.cokeIcon, Theme.CanvaSans, e -> {}));
-        drinksGrid.add(UIBuilder.createItemPanel("Diet Coke", "$2.50", Assets.dietCokeIcon, Theme.CanvaSans, e -> {}));
-        drinksGrid.add(UIBuilder.createItemPanel("Sprite", "$2.50", Assets.spriteIcon, Theme.CanvaSans, e -> {}));
-        drinksGrid.add(UIBuilder.createItemPanel("Sweet Tea", "$2.50", Assets.teaIcon, Theme.CanvaSans, e -> {}));
-        drinksGrid.add(UIBuilder.createItemPanel("Water", "$1.50", Assets.waterIcon, Theme.CanvaSans, e -> {}));
+        drinksGrid.add(UIBuilder.createItemPanel("Coke", "$2.50", Assets.cokeIcon, Theme.CanvaSans, e -> addSingleItemToCart("Coke", "$2.50", "Drinks")));
+        drinksGrid.add(UIBuilder.createItemPanel("Diet Coke", "$2.50", Assets.dietCokeIcon, Theme.CanvaSans, e -> addSingleItemToCart("Diet Coke", "$2.50", "Drinks")));
+        drinksGrid.add(UIBuilder.createItemPanel("Sprite", "$2.50", Assets.spriteIcon, Theme.CanvaSans, e -> addSingleItemToCart("Sprite", "$2.50", "Drinks")));
+        drinksGrid.add(UIBuilder.createItemPanel("Sweet Tea", "$2.50", Assets.teaIcon, Theme.CanvaSans, e -> addSingleItemToCart("Sweet Tea", "$2.50", "Drinks")));
+        drinksGrid.add(UIBuilder.createItemPanel("Water", "$1.50", Assets.waterIcon, Theme.CanvaSans, e -> addSingleItemToCart("Water", "$1.50", "Drinks")));
 
         drinksPanel.add(drinksGrid, BorderLayout.CENTER);
 
@@ -289,11 +241,11 @@ public class MenuPage extends JPanel {
         sidesGrid.setBackground(Theme.primaryTan);
         sidesGrid.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
 
-        sidesGrid.add(UIBuilder.createItemPanel("Hot Wings", "$8.00", Assets.wingsIcon, Theme.CanvaSans, e -> {}));
-        sidesGrid.add(UIBuilder.createItemPanel("Meatballs", "$6.00", Assets.meatballsIcon, Theme.CanvaSans, e -> {}));
-        sidesGrid.add(UIBuilder.createItemPanel("Club Sub", "$8.00", Assets.subIcon, Theme.CanvaSans, e -> {}));
-        sidesGrid.add(UIBuilder.createItemPanel("Veg Calzone", "$6.00", Assets.calzoneIcon, Theme.CanvaSans, e -> {}));
-        sidesGrid.add(UIBuilder.createItemPanel("Greek Salad", "$6.00", Assets.saladIcon, Theme.CanvaSans, e -> {}));
+        sidesGrid.add(UIBuilder.createItemPanel("Hot Wings", "$8.00", Assets.wingsIcon, Theme.CanvaSans, e -> addSingleItemToCart("Hot Wings", "$8.00", "Sides")));
+        sidesGrid.add(UIBuilder.createItemPanel("Meatballs", "$6.00", Assets.meatballsIcon, Theme.CanvaSans, e -> addSingleItemToCart("Meatballs", "$6.00", "Sides")));
+        sidesGrid.add(UIBuilder.createItemPanel("Club Sub", "$8.00", Assets.subIcon, Theme.CanvaSans, e -> addSingleItemToCart("Club Sub", "$8.00", "Sides")));
+        sidesGrid.add(UIBuilder.createItemPanel("Veg Calzone", "$6.00", Assets.calzoneIcon, Theme.CanvaSans, e -> addSingleItemToCart("Veg Calzone", "$6.00", "Sides")));
+        sidesGrid.add(UIBuilder.createItemPanel("Greek Salad", "$6.00", Assets.saladIcon, Theme.CanvaSans, e -> addSingleItemToCart("Greek Salad", "$6.00", "Sides")));
 
         sidesPanel.add(sidesGrid, BorderLayout.CENTER);
 
@@ -321,11 +273,11 @@ public class MenuPage extends JPanel {
         dessertGrid.setBackground(Theme.primaryTan);
         dessertGrid.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
 
-        dessertGrid.add(UIBuilder.createItemPanel("Brownie", "$3.00", Assets.brownieIcon, Theme.CanvaSans, e -> {}));
-        dessertGrid.add(UIBuilder.createItemPanel("Cookie", "$3.00", Assets.cookieIcon, Theme.CanvaSans, e -> {}));
-        dessertGrid.add(UIBuilder.createItemPanel("Ground Beef", "$1.00", Assets.groundBeefIcon, Theme.CanvaSans, e -> {}));
-        dessertGrid.add(UIBuilder.createItemPanel("Donut", "$4.00", Assets.donutIcon, Theme.CanvaSans, e -> {}));
-        dessertGrid.add(UIBuilder.createItemPanel("Cinnaroll", "$4.00", Assets.cinnarollIcon, Theme.CanvaSans, e -> {}));
+        dessertGrid.add(UIBuilder.createItemPanel("Brownie", "$3.00", Assets.brownieIcon, Theme.CanvaSans, e -> addSingleItemToCart("Brownie", "$3.00", "Desserts")));
+        dessertGrid.add(UIBuilder.createItemPanel("Cookie", "$3.00", Assets.cookieIcon, Theme.CanvaSans, e -> addSingleItemToCart("Cookie", "$3.00", "Desserts")));
+        dessertGrid.add(UIBuilder.createItemPanel("Ground Beef", "$1.00", Assets.groundBeefIcon, Theme.CanvaSans, e -> addSingleItemToCart("Ground Beef", "$1.00", "Desserts"))); // Note: Ground Beef in Desserts? Keeping as per your code.
+        dessertGrid.add(UIBuilder.createItemPanel("Donut", "$4.00", Assets.donutIcon, Theme.CanvaSans, e -> addSingleItemToCart("Donut", "$4.00", "Desserts")));
+        dessertGrid.add(UIBuilder.createItemPanel("Cinnaroll", "$4.00", Assets.cinnarollIcon, Theme.CanvaSans, e -> addSingleItemToCart("Cinnaroll", "$4.00", "Desserts")));
 
         dessertPanel.add(dessertGrid, BorderLayout.CENTER);
 
@@ -353,8 +305,8 @@ public class MenuPage extends JPanel {
         sauceGrid.setBackground(Theme.primaryTan);
         sauceGrid.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
 
-        sauceGrid.add(UIBuilder.createItemPanel("Marinara", "$1.00", Assets.marinaraIcon, Theme.CanvaSans, e -> {}));
-        sauceGrid.add(UIBuilder.createItemPanel("Alfredo", "$1.00", Assets.alfredoIcon, Theme.CanvaSans, e -> {}));
+        sauceGrid.add(UIBuilder.createItemPanel("Marinara", "$1.00", Assets.marinaraIcon, Theme.CanvaSans, e -> addSingleItemToCart("Marinara", "$1.00", "Sauces")));
+        sauceGrid.add(UIBuilder.createItemPanel("Alfredo", "$1.00", Assets.alfredoIcon, Theme.CanvaSans, e -> addSingleItemToCart("Alfredo", "$1.00", "Sauces")));
 
         saucePanel.add(sauceGrid, BorderLayout.CENTER);
 
@@ -408,11 +360,42 @@ public class MenuPage extends JPanel {
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 if (selectedSizePanel == null || selectedCrustPanel == null) {
                     pizzaRequiredPanel.setVisible(true);
-                } else {
-                    pizzaRequiredPanel.setVisible(false);
+                    return;
+                }
+                pizzaRequiredPanel.setVisible(false);
 
-                    // TODO: Add pizza to cart
-                    System.out.println("Pizza added to cart: $" + (currentSizePrice + currentToppingsPrice));
+                String sizeName = "Custom Pizza";
+                double totalCost = currentSizePrice + currentToppingsPrice;
+
+                java.util.ArrayList<String> toppingsList = new java.util.ArrayList<>();
+
+                for(Component c : toppingsOptionsPanel.getComponents()) {
+                    if(c instanceof JPanel) {
+                        JPanel box = (JPanel) c;
+                        if(Boolean.TRUE.equals(box.getClientProperty("isSelected"))) {
+                            JPanel textPanel = (JPanel) box.getComponent(1);
+                            JLabel nameLbl = (JLabel) textPanel.getComponent(0);
+                            toppingsList.add(nameLbl.getText());
+                        }
+                    }
+                }
+
+                MenuItem pizzaItem = new MenuItem(
+                        "Build Your Own Pizza",
+                        "Custom pizza with " + toppingsList.size() + " toppings",
+                        "Pizza",
+                        toppingsList,
+                        true,
+                        totalCost,
+                        "pizza_image.png"
+                );
+
+                if(Main.currentOrder != null) {
+                    Main.currentOrder.addItem(pizzaItem);
+                    System.out.println("Added to cart: " + pizzaItem.getItemName() + " - $" + pizzaItem.getItemPrice());
+                    System.out.println("Cart size: " + Main.currentOrder.getOrderItems().size());
+                } else {
+                    System.out.println("Error: No order started (Did you bypass login?)");
                 }
             }
 
@@ -603,5 +586,18 @@ public class MenuPage extends JPanel {
         } else if (selectedLabel == saucesSectionLabel) {
             saucesSectionLabel.setIcon(UIBuilder.resizeIcon(Assets.marinaraIcon, big));
         }
+    }
+
+    private void addSingleItemToCart(String name, String priceStr, String section) {
+        if (Main.currentOrder == null) {
+            System.out.println("Error: Log in first.");
+            return;
+        }
+        double price = Double.parseDouble(priceStr.replace("$", ""));
+
+        MenuItem item = new MenuItem(name, section, section, null, true, price, name);
+
+        Main.currentOrder.addItem(item);
+        System.out.println("Added " + name + " to cart.");
     }
 }

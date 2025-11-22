@@ -9,10 +9,12 @@ public class Theme {
     public static final Color tertiaryRed = new Color(0xF6D5D0);
     public static final Color primaryTan = new Color(0xEFEDE4);
     public static final Color secondaryTan = new Color(0xD0AE9A);
+    public static final Color primaryGreen = new Color(0x32CD32);
 
     // Fonts
     public static Font CanvaSans;
     public static Font CanvaSansBold;
+    public static Font Plantin;
 
     static {
         try {
@@ -35,6 +37,18 @@ public class Theme {
             ge2.registerFont(customFont);
 
             CanvaSansBold = customFont.deriveFont(24f);
+
+            fontFile = new File("fonts/Plantin.ttf");
+            try {
+                customFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+            } catch (FontFormatException | IOException ex) {
+                throw new RuntimeException(ex);
+            }
+
+            GraphicsEnvironment ge3 = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge3.registerFont(customFont);
+
+            Plantin = customFont.deriveFont(24f);
         } catch (Exception e) {
             e.printStackTrace();
         }

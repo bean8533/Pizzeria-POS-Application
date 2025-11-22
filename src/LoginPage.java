@@ -45,8 +45,7 @@ public class LoginPage extends JPanel {
         subTitleLabel.setCursor(new Cursor(Cursor.HAND_CURSOR));
         subTitleLabel.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent e) {
-                System.out.println("Go to Sign Up Page");
-                // Main.showScreen("SIGNUP");
+                Main.showScreen("SIGNUP");
             }
         });
         formPanel.add(subTitleLabel);
@@ -117,10 +116,19 @@ public class LoginPage extends JPanel {
 
         if (validateLogin(user, pass)) {
             errorPanel.setVisible(false);
-            failedAttempts = 0; // Reset counter
-            System.out.println("Login Successful!");
+            failedAttempts = 0;
+
+            Customer customer = AccountDatabase.loadAccount(user);
+
+            Main.currentUser = customer;
+
+            Main.currentOrder = new Order("In Progress", customer.getName());
+
+            System.out.println("Logged in as: " + customer.getName());
+
             Main.showScreen("MENU");
-        } else {
+        }
+        else {
             failedAttempts++;
 
             if (failedAttempts >= 3) {
