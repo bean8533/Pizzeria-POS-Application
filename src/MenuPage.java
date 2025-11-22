@@ -69,6 +69,20 @@ public class MenuPage {
 
     JPanel menuPanel = new JPanel();
 
+    JLabel pizzaSectionLabel = new JLabel();
+    JLabel drinksSectionLabel = new JLabel();
+    JLabel sidesSectionLabel = new JLabel();
+    JLabel dessertsSectionLabel = new JLabel();
+    JLabel saucesSectionLabel = new JLabel();
+
+    private JPanel selectedSizePanel = null;
+    private JPanel selectedCrustPanel = null;
+
+    private double currentSizePrice = 0.0;
+    private double currentToppingsPrice = 0.0;
+
+    private JLabel addToCartLabel;
+
     public MenuPage() {
         // Load font
         Font CanvaSans = new Font("SansSerif", Font.PLAIN, 20);
@@ -125,6 +139,12 @@ public class MenuPage {
         cartLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 20));
         bannerPanel.add(cartLabel, BorderLayout.EAST);
 
+        cartLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                // TODO: Take to cart
+            }
+        });
+
         // Home
         JLabel homeLabel = new JLabel();
         image = homeIcon.getImage();
@@ -135,6 +155,12 @@ public class MenuPage {
         homeLabel.setBorder(BorderFactory.createEmptyBorder(0, 30, 0, 0));
         bannerPanel.add(homeLabel, BorderLayout.WEST);
 
+        homeLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                // TODO: Take to homepage
+            }
+        });
+
 
 
         // Sections pane
@@ -142,47 +168,11 @@ public class MenuPage {
         sectionsPanel.setLayout(new FlowLayout());
         sectionsPanel.setPreferredSize(new Dimension(0, 120));
 
-        // Pizza
-        JLabel pizzaSectionLabel = new JLabel();
-        image = cheesePizzaIcon.getImage();
-        newimg = image.getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH);
-        cheesePizzaIcon = new ImageIcon(newimg);
-
-        pizzaSectionLabel.setIcon(cheesePizzaIcon);
         sectionsPanel.add(pizzaSectionLabel);
-
-        // Drinks
-        JLabel drinksSectionLabel = new JLabel();
-        image = cokeIcon.getImage();
-        newimg = image.getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH);
-        cokeIcon = new ImageIcon(newimg);
-
-        drinksSectionLabel.setIcon(cokeIcon);
         sectionsPanel.add(drinksSectionLabel);
-
-        // Sides
-        JLabel sidesSectionLabel = new JLabel();
-        image = wingsIcon.getImage();
-        newimg = image.getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH);
-        wingsIcon = new ImageIcon(newimg);
-
-        sidesSectionLabel.setIcon(wingsIcon);
         sectionsPanel.add(sidesSectionLabel);
-
-        // Desserts
-        JLabel dessertsSectionLabel = new JLabel();
-        image = brownieIcon.getImage();
-        newimg = image.getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH);
-        brownieIcon = new ImageIcon(newimg);
-
-        dessertsSectionLabel.setIcon(brownieIcon);
         sectionsPanel.add(dessertsSectionLabel);
-
-        // Sauces
-        JLabel saucesSectionLabel = new JLabel();
-        image = marinaraIcon.getImage();
-        newimg = image.getScaledInstance(120, 120,  java.awt.Image.SCALE_SMOOTH);
-        marinaraIcon = new ImageIcon(newimg);
+        sectionsPanel.add(saucesSectionLabel);
 
         saucesSectionLabel.setIcon(marinaraIcon);
         sectionsPanel.add(saucesSectionLabel);
@@ -286,7 +276,7 @@ public class MenuPage {
         cartPanel.setBackground(Color.white);
         cartPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
 
-        JLabel addToCartLabel = new JLabel("Add to Cart     $" + "00.00");
+        addToCartLabel = new JLabel("Add to Cart     $0.00");
         addToCartLabel.setFont(CanvaSansBold.deriveFont(Font.BOLD, 28f));
         addToCartLabel.setForeground(Color.white);
         addToCartLabel.setBackground(primaryRed);
@@ -316,6 +306,7 @@ public class MenuPage {
         pizzaRequiredLabel.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(primaryRed, 3, true)
                 , BorderFactory.createEmptyBorder(5, 33, 5, 33)));
         pizzaRequiredPanel.add(pizzaRequiredLabel, BorderLayout.WEST);
+        pizzaRequiredPanel.setVisible(false);
 
 
 
@@ -413,7 +404,7 @@ public class MenuPage {
 
         dessertGrid.add(createItemPanel("Brownie", "$3.00", brownieIcon, CanvaSans));
         dessertGrid.add(createItemPanel("Cookie", "$3.00", cookieIcon, CanvaSans));
-        dessertGrid.add(createItemPanel("Ground Beef", "$1`.00", groundBeefIcon, CanvaSans));
+        dessertGrid.add(createItemPanel("Ground Beef", "$1.00", groundBeefIcon, CanvaSans));
         dessertGrid.add(createItemPanel("Donut", "$4.00", donutIcon, CanvaSans));
         dessertGrid.add(createItemPanel("Cinnaroll", "$4.00", cinnarollIcon, CanvaSans));
 
@@ -468,6 +459,8 @@ public class MenuPage {
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 JLabel clickedLabel = (JLabel) e.getSource();
 
+                updateSectionIcons(clickedLabel);
+
                 if (clickedLabel == pizzaSectionLabel) {
                     cardLayout.show(sectionOptionsPanel, "PIZZA");
                 } else if (clickedLabel == drinksSectionLabel) {
@@ -482,11 +475,36 @@ public class MenuPage {
             }
         };
 
+        updateSectionIcons(pizzaSectionLabel);
+
         pizzaSectionLabel.addMouseListener(clickHandler);
         drinksSectionLabel.addMouseListener(clickHandler);
         sidesSectionLabel.addMouseListener(clickHandler);
         dessertsSectionLabel.addMouseListener(clickHandler);
         saucesSectionLabel.addMouseListener(clickHandler);
+
+
+
+        addToCartLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (selectedSizePanel == null || selectedCrustPanel == null) {
+                    pizzaRequiredPanel.setVisible(true);
+                } else {
+                    pizzaRequiredPanel.setVisible(false);
+
+                    // TODO: Add pizza to cart
+                    System.out.println("Pizza added to cart: $" + (currentSizePrice + currentToppingsPrice));
+                }
+            }
+
+            public void mousePressed(java.awt.event.MouseEvent e) {
+                addToCartLabel.setBackground(primaryRed.darker());
+            }
+
+            public void mouseReleased(java.awt.event.MouseEvent e) {
+                addToCartLabel.setBackground(primaryRed);
+            }
+        });
 
 
 
@@ -505,9 +523,25 @@ public class MenuPage {
         box.setBackground(Color.WHITE);
         box.setPreferredSize(new Dimension(140, 70));
 
+        double priceVal = Double.parseDouble(price.replace("$", ""));
+
         // Border
         Color borderColor = isSelected ? secondaryRed : secondaryTan;
         box.setBorder(BorderFactory.createLineBorder(borderColor, 3, true));
+
+        box.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (selectedSizePanel != null) {
+                    selectedSizePanel.setBorder(BorderFactory.createLineBorder(secondaryTan, 3, true));
+                }
+
+                selectedSizePanel = box;
+                box.setBorder(BorderFactory.createLineBorder(secondaryRed, 3, true));
+
+                currentSizePrice = priceVal;
+                updateCartTotalLabel();
+            }
+        });
 
         // Size
         JLabel nameLabel = new JLabel(text);
@@ -543,6 +577,17 @@ public class MenuPage {
         Color borderColor = isSelected ? secondaryRed : secondaryTan;
         box.setBorder(BorderFactory.createLineBorder(borderColor, 3, true));
 
+        box.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (selectedCrustPanel != null) {
+                    selectedCrustPanel.setBorder(BorderFactory.createLineBorder(secondaryTan, 3, true));
+                }
+
+                selectedCrustPanel = box;
+                box.setBorder(BorderFactory.createLineBorder(secondaryRed, 3, true));
+            }
+        });
+
         // Image
         Image img = icon.getImage();
         Image scaledImg = img.getScaledInstance(180, 144, Image.SCALE_SMOOTH);
@@ -566,9 +611,30 @@ public class MenuPage {
         box.setBackground(Color.WHITE);
         box.setPreferredSize(new Dimension(175, 30));
 
+        double priceVal = Double.parseDouble(price.replace("$", ""));
+
+        box.putClientProperty("isSelected", false);
+
         // Border
-        Color borderColor = isSelected ? secondaryRed : secondaryTan;
-        box.setBorder(BorderFactory.createLineBorder(borderColor, 3, true));
+        box.setBorder(BorderFactory.createLineBorder(secondaryTan, 3, true));
+
+        box.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                boolean currentlySelected = (boolean) box.getClientProperty("isSelected");
+
+                if (currentlySelected) {
+                    box.setBorder(BorderFactory.createLineBorder(secondaryTan, 3, true));
+                    box.putClientProperty("isSelected", false);
+                    currentToppingsPrice -= priceVal;
+                } else {
+                    box.setBorder(BorderFactory.createLineBorder(secondaryRed, 3, true));
+                    box.putClientProperty("isSelected", true);
+                    currentToppingsPrice += priceVal;
+                }
+
+                updateCartTotalLabel();
+            }
+        });
 
         // Image
         Image img = icon.getImage();
@@ -643,6 +709,23 @@ public class MenuPage {
         plusBtn.setOpaque(true);
         plusBtn.setBorder(BorderFactory.createLineBorder(primaryRed, 3, true));
 
+        plusBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                double priceVal = Double.parseDouble(price.replace("$", ""));
+
+                // TODO: Add to cart
+            }
+
+            @Override
+            public void mousePressed(java.awt.event.MouseEvent e) {
+                plusBtn.setBackground(tertiaryRed);
+            }
+            @Override
+            public void mouseReleased(java.awt.event.MouseEvent e) {
+                plusBtn.setBackground(primaryTan);
+            }
+        });
+
         JPanel btnWrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5));
         btnWrapper.setBackground(primaryTan);
         btnWrapper.add(plusBtn);
@@ -652,5 +735,39 @@ public class MenuPage {
         panel.add(bottomPanel, BorderLayout.SOUTH);
 
         return panel;
+    }
+
+    private void updateCartTotalLabel() {
+        double total = currentSizePrice + currentToppingsPrice;
+        addToCartLabel.setText(String.format("Add to Cart     $%.2f", total));
+    }
+
+    private ImageIcon resizeIcon(ImageIcon icon, int size) {
+        Image img = icon.getImage();
+        Image newImg = img.getScaledInstance(size, size, java.awt.Image.SCALE_SMOOTH);
+        return new ImageIcon(newImg);
+    }
+
+    private void updateSectionIcons(JLabel selectedLabel) {
+        int big = 120;
+        int small = 90;
+
+        pizzaSectionLabel.setIcon(resizeIcon(cheesePizzaIcon, small));
+        drinksSectionLabel.setIcon(resizeIcon(cokeIcon, small));
+        sidesSectionLabel.setIcon(resizeIcon(wingsIcon, small));
+        dessertsSectionLabel.setIcon(resizeIcon(brownieIcon, small));
+        saucesSectionLabel.setIcon(resizeIcon(marinaraIcon, small));
+
+        if (selectedLabel == pizzaSectionLabel) {
+            pizzaSectionLabel.setIcon(resizeIcon(cheesePizzaIcon, big));
+        } else if (selectedLabel == drinksSectionLabel) {
+            drinksSectionLabel.setIcon(resizeIcon(cokeIcon, big));
+        } else if (selectedLabel == sidesSectionLabel) {
+            sidesSectionLabel.setIcon(resizeIcon(wingsIcon, big));
+        } else if (selectedLabel == dessertsSectionLabel) {
+            dessertsSectionLabel.setIcon(resizeIcon(brownieIcon, big));
+        } else if (selectedLabel == saucesSectionLabel) {
+            saucesSectionLabel.setIcon(resizeIcon(marinaraIcon, big));
+        }
     }
 }
