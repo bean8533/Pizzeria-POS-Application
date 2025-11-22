@@ -281,6 +281,39 @@ public class MenuPage {
 
         // Add to cart
         JPanel cartPanel = new JPanel();
+        cartPanel.setBackground(Color.white);
+        cartPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
+
+        JLabel addToCartLabel = new JLabel("Add to Cart     $" + "00.00");
+        addToCartLabel.setFont(CanvaSansBold.deriveFont(Font.BOLD, 28f));
+        addToCartLabel.setForeground(Color.white);
+        addToCartLabel.setBackground(primaryRed);
+        addToCartLabel.setOpaque(true);
+        addToCartLabel.setBorder(BorderFactory.createEmptyBorder(10, 120, 10, 120));
+        cartPanel.add(addToCartLabel);
+
+        // Error
+        JPanel pizzaRequiredPanel = new JPanel();
+        pizzaRequiredPanel.setBackground(Color.white);
+        pizzaRequiredPanel.setLayout(new BorderLayout());
+        pizzaRequiredPanel.setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
+
+        JLabel pizzaRequiredLabel = new JLabel("All Fields marked * are required");
+
+        image = errorIcon.getImage();
+        newimg = image.getScaledInstance(40, 40,  java.awt.Image.SCALE_SMOOTH);
+        errorIcon = new ImageIcon(newimg);
+
+        pizzaRequiredLabel.setIcon(logo);
+        pizzaRequiredLabel.setIcon(errorIcon);
+
+        pizzaRequiredLabel.setFont(CanvaSans.deriveFont(Font.PLAIN, 28f));
+        pizzaRequiredLabel.setForeground(primaryRed);
+        pizzaRequiredLabel.setBackground(tertiaryRed);
+        pizzaRequiredLabel.setOpaque(true);
+        pizzaRequiredLabel.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(primaryRed, 3, true)
+                , BorderFactory.createEmptyBorder(5, 33, 5, 33)));
+        pizzaRequiredPanel.add(pizzaRequiredLabel, BorderLayout.WEST);
 
 
 
@@ -289,6 +322,8 @@ public class MenuPage {
         pizzasOptionsPanel.add(sizePanel);
         pizzasOptionsPanel.add(crustPanel);
         pizzasOptionsPanel.add(toppingsPanel);
+        pizzasOptionsPanel.add(cartPanel);
+        pizzasOptionsPanel.add(pizzaRequiredPanel);
 
 
 
@@ -298,7 +333,7 @@ public class MenuPage {
         pizzasPanel.add(pizzasOptionsPanel, BorderLayout.CENTER);
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(850, 1130);
+        frame.setSize(850, 1200);
         frame.setVisible(true);
     }
 
