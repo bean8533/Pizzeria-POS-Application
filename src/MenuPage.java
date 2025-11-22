@@ -19,9 +19,9 @@ public class MenuPage {
     ImageIcon panCrustIcon = new ImageIcon("images/base menu images/crust/pan.png");
         // Desserts
     ImageIcon brownieIcon = new ImageIcon("images/base menu images/desserts/brownie.png");
-    ImageIcon cinnarollIcon = new ImageIcon("images/base menu images/desserts/cinnaroll.png");
+    ImageIcon cinnarollIcon = new ImageIcon("images/base menu images/desserts/cinnaroll.jpg");
     ImageIcon cookieIcon = new ImageIcon("images/base menu images/desserts/cookie.png");
-    ImageIcon donutIcon = new ImageIcon("images/base menu images/desserts/donut.png");
+    ImageIcon donutIcon = new ImageIcon("images/base menu images/desserts/donut.jpg");
     ImageIcon groundBeefIcon = new ImageIcon("images/base menu images/desserts/ground_beef.png");
         // Drinks
     ImageIcon cokeIcon = new ImageIcon("images/base menu images/drinks/coke.png");
@@ -67,12 +67,7 @@ public class MenuPage {
 
     JPanel sectionsPanel = new JPanel(); // Sections selection
 
-    // Menu sections
-    JPanel pizzasPanel = new JPanel();
-    JPanel drinksPanel = new JPanel();
-    JPanel sidesPanel = new JPanel();
-    JPanel dessertsPanel = new JPanel();
-    JPanel saucesPanel = new JPanel();
+    JPanel menuPanel = new JPanel();
 
     public MenuPage() {
         // Load font
@@ -97,6 +92,13 @@ public class MenuPage {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+
+
+        menuPanel.setBackground(Color.white);
+        menuPanel.setLayout(new BorderLayout());
+
+
 
         // Banner pane
         bannerPanel.setBackground(primaryTan);
@@ -185,18 +187,18 @@ public class MenuPage {
         saucesSectionLabel.setIcon(marinaraIcon);
         sectionsPanel.add(saucesSectionLabel);
 
+        menuPanel.add(sectionsPanel, BorderLayout.NORTH);
 
 
-        // Pizzas pane
-        pizzasPanel.setBackground(Color.white);
-        pizzasPanel.setLayout(new BorderLayout());
 
-        JPanel pizzasOptionsPanel = new JPanel();
-        pizzasOptionsPanel.setBackground(Color.white);
-        pizzasOptionsPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        JPanel sectionOptionsPanel = new JPanel();
+        sectionOptionsPanel.setBackground(Color.white);
+        CardLayout cardLayout = new CardLayout();
+        sectionOptionsPanel.setLayout(cardLayout);
 
-        // Pizza pane sections
-        // Pizza
+        menuPanel.add(sectionOptionsPanel, BorderLayout.CENTER);
+
+        // Pizza section
         // Size
         JPanel sizePanel = new JPanel();
         sizePanel.setBackground(primaryTan);
@@ -215,7 +217,7 @@ public class MenuPage {
         sizeButtonPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 0));
 
         sizeButtonPanel.add(createSizeBox("Extra large", "$15.00", false, CanvaSans));
-        sizeButtonPanel.add(createSizeBox("Large", "$13.00", true, CanvaSans));
+        sizeButtonPanel.add(createSizeBox("Large", "$13.00", false, CanvaSans));
         sizeButtonPanel.add(createSizeBox("Medium", "$12.00", false, CanvaSans));
         sizeButtonPanel.add(createSizeBox("Small", "$10.00", false, CanvaSans));
 
@@ -239,7 +241,7 @@ public class MenuPage {
         crustButtonPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 50, 0));
 
         crustButtonPanel.add(createCrustBox("Thin Crust", thinCrustIcon, false, CanvaSans));
-        crustButtonPanel.add(createCrustBox("Regular", regularCrustIcon, true, CanvaSans));
+        crustButtonPanel.add(createCrustBox("Regular", regularCrustIcon, false, CanvaSans));
         crustButtonPanel.add(createCrustBox("Pan", panCrustIcon, false, CanvaSans));
 
         crustPanel.add(crustButtonPanel, BorderLayout.CENTER);
@@ -267,7 +269,7 @@ public class MenuPage {
         toppingsOptionsPanel.add(createToppingBox("Jalapeno", "$1.00", jalapenoIcon, false, CanvaSans));
         toppingsOptionsPanel.add(createToppingBox("Olive", "$1.00", oliveIcon, false, CanvaSans));
         toppingsOptionsPanel.add(createToppingBox("Mushroom", "$1.00", mushroomIcon, false, CanvaSans));
-        toppingsOptionsPanel.add(createToppingBox("Pepperoni", "$1.00", pepperoniIcon, true, CanvaSans));
+        toppingsOptionsPanel.add(createToppingBox("Pepperoni", "$1.00", pepperoniIcon, false, CanvaSans));
         toppingsOptionsPanel.add(createToppingBox("Chicken", "$2.00", chickenIcon, false, CanvaSans));
         toppingsOptionsPanel.add(createToppingBox("Sausage", "$1.00", sausageIcon, false, CanvaSans));
         toppingsOptionsPanel.add(createToppingBox("Bacon", "$1.00", baconIcon, false, CanvaSans));
@@ -317,20 +319,180 @@ public class MenuPage {
 
 
 
-        pizzasPanel.add(sectionsPanel, BorderLayout.NORTH);
-        pizzasPanel.add(pizzasOptionsPanel, BorderLayout.CENTER);
-        pizzasOptionsPanel.add(sizePanel);
-        pizzasOptionsPanel.add(crustPanel);
-        pizzasOptionsPanel.add(toppingsPanel);
-        pizzasOptionsPanel.add(cartPanel);
-        pizzasOptionsPanel.add(pizzaRequiredPanel);
+        JPanel pizzaWrapperPanel = new JPanel();
+        pizzaWrapperPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        pizzaWrapperPanel.setBackground(Color.WHITE);
+
+        pizzaWrapperPanel.add(sizePanel);
+        pizzaWrapperPanel.add(crustPanel);
+        pizzaWrapperPanel.add(toppingsPanel);
+        pizzaWrapperPanel.add(cartPanel);
+        pizzaWrapperPanel.add(pizzaRequiredPanel);
+
+
+
+        // Drinks panel
+        JPanel drinksPanel = new JPanel();
+        drinksPanel.setBackground(primaryTan);
+        drinksPanel.setLayout(new BorderLayout());
+        drinksPanel.setPreferredSize(new Dimension(765, 600));
+        drinksPanel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+
+        JLabel drinksTitleLabel = new JLabel("Beverages");
+        drinksTitleLabel.setFont(CanvaSansBold.deriveFont(Font.BOLD, 28f));
+        drinksTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 10, 20, 0));
+        drinksPanel.add(drinksTitleLabel, BorderLayout.NORTH);
+
+        JPanel drinksGrid = new JPanel();
+        drinksGrid.setBackground(primaryTan);
+        drinksGrid.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
+
+        drinksGrid.add(createItemPanel("Coke", "$2.50", cokeIcon, CanvaSans));
+        drinksGrid.add(createItemPanel("Diet Coke", "$2.50", dietCokeIcon, CanvaSans));
+        drinksGrid.add(createItemPanel("Sprite", "$2.50", spriteIcon, CanvaSans));
+        drinksGrid.add(createItemPanel("Sweet Tea", "$2.50", teaIcon, CanvaSans));
+        drinksGrid.add(createItemPanel("Water", "$1.50", waterIcon, CanvaSans));
+
+        drinksPanel.add(drinksGrid, BorderLayout.CENTER);
+
+        JPanel drinksWrapperPanel = new JPanel();
+        drinksWrapperPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        drinksWrapperPanel.setBackground(Color.WHITE);
+
+        drinksWrapperPanel.add(drinksPanel);
+
+
+
+        // Sides panel
+        JPanel sidesPanel = new JPanel();
+        sidesPanel.setBackground(primaryTan);
+        sidesPanel.setLayout(new BorderLayout());
+        sidesPanel.setPreferredSize(new Dimension(765, 600));
+        sidesPanel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+
+        JLabel sidesTitleLabel = new JLabel("Sides");
+        sidesTitleLabel.setFont(CanvaSansBold.deriveFont(Font.BOLD, 28f));
+        sidesTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 10, 20, 0));
+        sidesPanel.add(sidesTitleLabel, BorderLayout.NORTH);
+
+        JPanel sidesGrid = new JPanel();
+        sidesGrid.setBackground(primaryTan);
+        sidesGrid.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
+
+        sidesGrid.add(createItemPanel("Hot Wings", "$8.00", wingsIcon, CanvaSans));
+        sidesGrid.add(createItemPanel("Meatballs", "$6.00", meatballsIcon, CanvaSans));
+        sidesGrid.add(createItemPanel("Club Sub", "$8.00", subIcon, CanvaSans));
+        sidesGrid.add(createItemPanel("Veg Calzone", "$6.00", calzoneIcon, CanvaSans));
+        sidesGrid.add(createItemPanel("Greek Salad", "$6.00", saladIcon, CanvaSans));
+
+        sidesPanel.add(sidesGrid, BorderLayout.CENTER);
+
+        JPanel sidesWrapperPanel = new JPanel();
+        sidesWrapperPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        sidesWrapperPanel.setBackground(Color.WHITE);
+
+        sidesWrapperPanel.add(sidesPanel);
+
+
+
+        // Dessert panel
+        JPanel dessertPanel = new JPanel();
+        dessertPanel.setBackground(primaryTan);
+        dessertPanel.setLayout(new BorderLayout());
+        dessertPanel.setPreferredSize(new Dimension(765, 600));
+        dessertPanel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+
+        JLabel dessertTitleLabel = new JLabel("Desserts");
+        dessertTitleLabel.setFont(CanvaSansBold.deriveFont(Font.BOLD, 28f));
+        dessertTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 10, 20, 0));
+        dessertPanel.add(dessertTitleLabel, BorderLayout.NORTH);
+
+        JPanel dessertGrid = new JPanel();
+        dessertGrid.setBackground(primaryTan);
+        dessertGrid.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
+
+        dessertGrid.add(createItemPanel("Brownie", "$3.00", brownieIcon, CanvaSans));
+        dessertGrid.add(createItemPanel("Cookie", "$3.00", cookieIcon, CanvaSans));
+        dessertGrid.add(createItemPanel("Ground Beef", "$1`.00", groundBeefIcon, CanvaSans));
+        dessertGrid.add(createItemPanel("Donut", "$4.00", donutIcon, CanvaSans));
+        dessertGrid.add(createItemPanel("Cinnaroll", "$4.00", cinnarollIcon, CanvaSans));
+
+        dessertPanel.add(dessertGrid, BorderLayout.CENTER);
+
+        JPanel dessertWrapperPanel = new JPanel();
+        dessertWrapperPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        dessertWrapperPanel.setBackground(Color.WHITE);
+
+        dessertWrapperPanel.add(dessertPanel);
+
+
+
+        // Sauce panel
+        JPanel saucePanel = new JPanel();
+        saucePanel.setBackground(primaryTan);
+        saucePanel.setLayout(new BorderLayout());
+        saucePanel.setPreferredSize(new Dimension(765, 350));
+        saucePanel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+
+        JLabel sauceTitleLabel = new JLabel("Desserts");
+        sauceTitleLabel.setFont(CanvaSansBold.deriveFont(Font.BOLD, 28f));
+        sauceTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 10, 20, 0));
+        saucePanel.add(sauceTitleLabel, BorderLayout.NORTH);
+
+        JPanel sauceGrid = new JPanel();
+        sauceGrid.setBackground(primaryTan);
+        sauceGrid.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
+
+        sauceGrid.add(createItemPanel("Marinara", "$1.00", marinaraIcon, CanvaSans));
+        sauceGrid.add(createItemPanel("Alfredo", "$1.00", alfredoIcon, CanvaSans));
+
+        saucePanel.add(sauceGrid, BorderLayout.CENTER);
+
+        JPanel sauceWrapperPanel = new JPanel();
+        sauceWrapperPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        sauceWrapperPanel.setBackground(Color.WHITE);
+
+        sauceWrapperPanel.add(saucePanel);
+
+
+
+        sectionOptionsPanel.add(pizzaWrapperPanel, "PIZZA");
+        sectionOptionsPanel.add(drinksWrapperPanel, "DRINKS");
+        sectionOptionsPanel.add(sidesWrapperPanel, "SIDES");
+        sectionOptionsPanel.add(dessertWrapperPanel, "DESSERTS");
+        sectionOptionsPanel.add(sauceWrapperPanel, "SAUCES");
+
+
+
+        java.awt.event.MouseAdapter clickHandler = new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                JLabel clickedLabel = (JLabel) e.getSource();
+
+                if (clickedLabel == pizzaSectionLabel) {
+                    cardLayout.show(sectionOptionsPanel, "PIZZA");
+                } else if (clickedLabel == drinksSectionLabel) {
+                    cardLayout.show(sectionOptionsPanel, "DRINKS");
+                } else if (clickedLabel == sidesSectionLabel) {
+                    cardLayout.show(sectionOptionsPanel, "SIDES");
+                } else if (clickedLabel == dessertsSectionLabel) {
+                    cardLayout.show(sectionOptionsPanel, "DESSERTS");
+                } else if (clickedLabel == saucesSectionLabel) {
+                    cardLayout.show(sectionOptionsPanel, "SAUCES");
+                }
+            }
+        };
+
+        pizzaSectionLabel.addMouseListener(clickHandler);
+        drinksSectionLabel.addMouseListener(clickHandler);
+        sidesSectionLabel.addMouseListener(clickHandler);
+        dessertsSectionLabel.addMouseListener(clickHandler);
+        saucesSectionLabel.addMouseListener(clickHandler);
 
 
 
         // Frame setup
         frame.add(bannerPanel, BorderLayout.NORTH);
-        frame.add(pizzasPanel, BorderLayout.CENTER);
-        pizzasPanel.add(pizzasOptionsPanel, BorderLayout.CENTER);
+        frame.add(menuPanel, BorderLayout.CENTER);
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(850, 1200);
@@ -432,5 +594,63 @@ public class MenuPage {
         box.add(textPanel, BorderLayout.CENTER);
 
         return box;
+    }
+
+    private JPanel createItemPanel(String name, String price, ImageIcon icon, Font font) {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout(0, 10));
+        panel.setBackground(primaryTan);
+        panel.setPreferredSize(new Dimension(180, 240));
+
+        JPanel imageCard = new JPanel(new BorderLayout());
+        imageCard.setBackground(Color.WHITE);
+        imageCard.setBorder(BorderFactory.createLineBorder(Color.WHITE, 5));
+
+        Image img = icon.getImage();
+        Image scaledImg = img.getScaledInstance(160, 160, Image.SCALE_SMOOTH);
+        JLabel imgLabel = new JLabel(new ImageIcon(scaledImg));
+        imgLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        imageCard.add(imgLabel, BorderLayout.CENTER);
+        panel.add(imageCard, BorderLayout.CENTER);
+
+        // Under image
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.setBackground(primaryTan);
+        bottomPanel.setPreferredSize(new Dimension(180, 50));
+
+        // Text
+        JPanel textPanel = new JPanel(new GridLayout(2, 1));
+        textPanel.setBackground(primaryTan);
+
+        JLabel nameLabel = new JLabel(name);
+        nameLabel.setFont(font.deriveFont(Font.BOLD, 18f));
+
+        JLabel priceLabel = new JLabel(price);
+        priceLabel.setFont(font.deriveFont(Font.PLAIN, 14f));
+
+        textPanel.add(nameLabel);
+        textPanel.add(priceLabel);
+
+        bottomPanel.add(textPanel, BorderLayout.CENTER);
+
+        // Add button
+        JLabel plusBtn = new JLabel("+", SwingConstants.CENTER);
+        plusBtn.setFont(font.deriveFont(Font.BOLD, 24f));
+        plusBtn.setForeground(primaryRed);
+        plusBtn.setPreferredSize(new Dimension(40, 40));
+        plusBtn.setBackground(primaryTan);
+        plusBtn.setOpaque(true);
+        plusBtn.setBorder(BorderFactory.createLineBorder(primaryRed, 3, true));
+
+        JPanel btnWrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5));
+        btnWrapper.setBackground(primaryTan);
+        btnWrapper.add(plusBtn);
+
+        bottomPanel.add(btnWrapper, BorderLayout.EAST);
+
+        panel.add(bottomPanel, BorderLayout.SOUTH);
+
+        return panel;
     }
 }
