@@ -5,24 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2bef90e4-97b2-4ae2-8442-2abc95250bd3" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Assets.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Assets.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/CartPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/HomePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/LoginPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/LoginPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/MenuItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MenuItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/MenuPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MenuPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Order.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/OrderList.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/OrderList.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ReceiptPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ReceiptPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ReviewOrderPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ReviewOrderPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/SignupPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SignupPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Theme.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Theme.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/TrackOrderPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TrackOrderPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/UIBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/UIBuilder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/database/accounts.txt" beforeDir="false" afterPath="$PROJECT_DIR$/database/accounts.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/AccountDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/AccountDatabase.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

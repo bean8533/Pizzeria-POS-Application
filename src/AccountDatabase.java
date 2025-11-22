@@ -24,15 +24,16 @@ public class AccountDatabase {
             while ((line = br.readLine()) != null) {
 
                 String[] parts = line.split(",");
-                if (parts.length < 5) continue;
-
                 if (parts[0].equals(phoneNumber)) {
+
                     return new Customer(
                             parts[0],
                             parts[1],
                             parts[2]
                     );
+
                 }
+
             }
 
         } catch (IOException e) {
