@@ -1,25 +1,27 @@
-import com.codebind.LoginPage;
-import com.codebind.SignupPage;
-
 import javax.swing.*;
 import java.awt.*;
 
-// Press Shift twice to open the Search Everywhere dialog and type `show whitespaces`,
-// then press Enter. You can now see whitespace characters in your code.
-public class Main {
+private static JFrame frame;
+private static CardLayout cardLayout;
+private static JPanel mainPanel;
 
-    public static JPanel cards;
+public static void main(String[] args) {
+    frame = new JFrame("Mom & Pop's");
+    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    frame.setSize(850, 1200);
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                LoginPage loginPage = new LoginPage();
-            loginPage.setVisible(true);
+    cardLayout = new CardLayout();
+    mainPanel = new JPanel(cardLayout);
 
-            }
-        });
-        }
+    mainPanel.add(new MenuPage(), "MENU");
 
+    frame.add(mainPanel);
+    frame.setVisible(true);
 
-    }
+    // First screen shown
+    showScreen("MENU");
+}
+
+public static void showScreen(String screenName) {
+    cardLayout.show(mainPanel, screenName);
+}
