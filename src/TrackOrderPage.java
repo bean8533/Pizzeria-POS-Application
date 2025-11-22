@@ -30,7 +30,10 @@ public class TrackOrderPage extends JPanel {
         trackPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
         contentPanel.add(trackPanel);
 
-        add(contentPanel, BorderLayout.CENTER);
+        JScrollPane scrollPane = new JScrollPane(contentPanel);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        this.add(contentPanel, BorderLayout.CENTER);
     }
 
     private static class TrackingPanel extends JPanel {

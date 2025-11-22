@@ -24,16 +24,13 @@ public class SignupPage extends JPanel {
     private JTextField nameField;
     private JTextField addressField;
 
-    // Password Requirement Labels
     private JLabel passLenLabel, passCaseLabel, passNumLabel, passSpecLabel;
 
-    // Payment Fields
     private JPanel paymentDropdownPanel;
     private JButton togglePaymentBtn;
     private JTextField cardNumField, expDateField, cvvField;
     private boolean isPaymentValid = false;
 
-    // Error Panel
     private JPanel errorPanel;
     private JLabel errorLabel;
 
@@ -41,10 +38,8 @@ public class SignupPage extends JPanel {
         this.setLayout(new BorderLayout());
         this.setBackground(Color.WHITE);
 
-        // 1. Add Banner (Reused style)
         add(Main.bannerPanel(), BorderLayout.NORTH);
 
-        // 2. Main Scrollable Content
         JPanel contentWrapper = new JPanel(new GridBagLayout());
         contentWrapper.setBackground(Color.WHITE);
 
@@ -53,7 +48,6 @@ public class SignupPage extends JPanel {
         formPanel.setBackground(Color.WHITE);
         formPanel.setPreferredSize(new Dimension(420, 850)); // Tall enough for everything
 
-        // --- HEADER ---
         JLabel titleLabel = new JLabel("Sign Up");
         titleLabel.setFont(Theme.CanvaSansBold.deriveFont(32f));
         titleLabel.setForeground(Theme.primaryRed);
@@ -77,18 +71,13 @@ public class SignupPage extends JPanel {
         formPanel.add(divider);
         formPanel.add(Box.createVerticalStrut(20));
 
-        // --- FORM FIELDS ---
-
-        // Username
         formPanel.add(createLabel("Username*"));
         usernameField = createPlaceholderField("(+1) 123-456-7890");
         formPanel.add(usernameField);
         formPanel.add(Box.createVerticalStrut(15));
 
-        // Password
         formPanel.add(createLabel("Password*"));
         passwordField = createPlaceholderPasswordField("Password");
-        // Add listener for real-time validation
         passwordField.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { validatePasswordUI(); }
             public void removeUpdate(DocumentEvent e) { validatePasswordUI(); }
@@ -96,7 +85,6 @@ public class SignupPage extends JPanel {
         });
         formPanel.add(passwordField);
 
-        // Password Requirements Checklist
         JPanel reqPanel = new JPanel();
         reqPanel.setLayout(new BoxLayout(reqPanel, BoxLayout.Y_AXIS));
         reqPanel.setBackground(Color.WHITE);
@@ -126,7 +114,6 @@ public class SignupPage extends JPanel {
         formPanel.add(addressField);
         formPanel.add(Box.createVerticalStrut(20));
 
-        // --- PAYMENT SECTION ---
         togglePaymentBtn = new JButton("Add Payment Information  ▼");
         togglePaymentBtn.setFont(Theme.CanvaSans.deriveFont(18f));
         togglePaymentBtn.setBackground(Theme.secondaryTan);
@@ -138,12 +125,11 @@ public class SignupPage extends JPanel {
         togglePaymentBtn.addActionListener(e -> togglePaymentPanel());
         formPanel.add(togglePaymentBtn);
 
-        // The Hidden Dropdown
         createPaymentDropdown();
         formPanel.add(paymentDropdownPanel);
         formPanel.add(Box.createVerticalStrut(20));
 
-        // --- CREATE BUTTON ---
+        // Create Button
         JButton createBtn = new JButton("Create Account");
         createBtn.setFont(Theme.CanvaSansBold.deriveFont(20f));
         createBtn.setForeground(Color.WHITE);
@@ -155,12 +141,12 @@ public class SignupPage extends JPanel {
         createBtn.addActionListener(e -> performSignup());
         formPanel.add(createBtn);
 
-        // --- ERROR BAR (Bottom) ---
+        // Error bar
         createErrorPanel();
         formPanel.add(Box.createVerticalStrut(10));
         formPanel.add(errorPanel);
 
-        // Wrap in ScrollPane in case screen is small
+        // Wrap in ScrollPane because I'm an idiot and made the screen too tall
         JScrollPane scrollPane = new JScrollPane(contentWrapper);
         scrollPane.setBorder(null);
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);

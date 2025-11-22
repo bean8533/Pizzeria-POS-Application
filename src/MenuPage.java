@@ -64,6 +64,7 @@ public class MenuPage extends JPanel {
         sizePanel.setBackground(Theme.primaryTan);
         sizePanel.setLayout(new BorderLayout());
         sizePanel.setPreferredSize(new Dimension(765, 140));
+        sizePanel.setMaximumSize(new Dimension(765, 140));
         sizePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JLabel sizeTitleLabel = new JLabel("<html>Choose Size<font color='#F05B48'>*</font></html>");
@@ -87,6 +88,7 @@ public class MenuPage extends JPanel {
         JPanel crustPanel = new JPanel();
         crustPanel.setBackground(Theme.primaryTan);
         crustPanel.setPreferredSize(new Dimension(765, 220));
+        crustPanel.setMaximumSize(new Dimension(765, 220));
         crustPanel.setLayout(new BorderLayout());
         crustPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
@@ -111,6 +113,7 @@ public class MenuPage extends JPanel {
         toppingsPanel.setBackground(Theme.primaryTan);
         toppingsPanel.setLayout(new BorderLayout());
         toppingsPanel.setPreferredSize(new Dimension(765, 275));
+        toppingsPanel.setMaximumSize(new Dimension(765, 275));
         toppingsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JLabel toppingsTitleLabel = new JLabel("Choose Toppings");
@@ -159,6 +162,7 @@ public class MenuPage extends JPanel {
         pizzaRequiredPanel.setBackground(Color.white);
         pizzaRequiredPanel.setLayout(new BorderLayout());
         pizzaRequiredPanel.setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
+        pizzaRequiredPanel.setMaximumSize(new Dimension(600, 100));
 
         JLabel pizzaRequiredLabel = new JLabel("All Fields marked * are required");
 
@@ -178,19 +182,23 @@ public class MenuPage extends JPanel {
         pizzaRequiredLabel.setOpaque(true);
         pizzaRequiredLabel.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Theme.primaryRed, 3, true)
                 , BorderFactory.createEmptyBorder(5, 33, 5, 33)));
-        pizzaRequiredPanel.add(pizzaRequiredLabel, BorderLayout.WEST);
+        pizzaRequiredPanel.add(pizzaRequiredLabel, BorderLayout.CENTER);
         pizzaRequiredPanel.setVisible(false);
 
 
 
         JPanel pizzaWrapperPanel = new JPanel();
-        pizzaWrapperPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 15));
+        pizzaWrapperPanel.setLayout(new BoxLayout(pizzaWrapperPanel, BoxLayout.Y_AXIS));
         pizzaWrapperPanel.setBackground(Color.WHITE);
 
         pizzaWrapperPanel.add(sizePanel);
+        pizzaWrapperPanel.add(Box.createVerticalStrut(15)); // <--- Wrap it in .add()
         pizzaWrapperPanel.add(crustPanel);
+        pizzaWrapperPanel.add(Box.createVerticalStrut(15));
         pizzaWrapperPanel.add(toppingsPanel);
+        pizzaWrapperPanel.add(Box.createVerticalStrut(15));
         pizzaWrapperPanel.add(cartPanel);
+        pizzaWrapperPanel.add(Box.createVerticalStrut(15));
         pizzaWrapperPanel.add(pizzaRequiredPanel);
 
 
@@ -414,7 +422,13 @@ public class MenuPage extends JPanel {
 
         this.setLayout(new BorderLayout());
         this.add(bannerPanel, BorderLayout.NORTH);
-        this.add(menuPanel, BorderLayout.CENTER);
+
+        menuPanel.setBorder(BorderFactory.createEmptyBorder(0, 15, 0, 15));
+
+        JScrollPane scrollPane = new JScrollPane(menuPanel);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        this.add(scrollPane, BorderLayout.CENTER);
     }
 
     private JPanel createSizeBox(String text, String price, boolean isSelected, Font font) {

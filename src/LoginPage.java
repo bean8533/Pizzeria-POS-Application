@@ -101,7 +101,11 @@ public class LoginPage extends JPanel {
 
         formPanel.add(loginBtn);
         centerWrapper.add(formPanel);
-        this.add(centerWrapper, BorderLayout.CENTER);
+
+        JScrollPane scrollPane = new JScrollPane(centerWrapper);
+        scrollPane.setBorder(null);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        this.add(scrollPane, BorderLayout.CENTER);
     }
 
     private void    performLogin(JTextField usernameField, JPasswordField passwordField) {

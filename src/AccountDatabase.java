@@ -24,6 +24,8 @@ public class AccountDatabase {
             while ((line = br.readLine()) != null) {
 
                 String[] parts = line.split(",");
+                if (parts.length < 4) continue;
+
                 if (parts[0].equals(phoneNumber)) {
 
                     return new Customer(
