@@ -1,3 +1,5 @@
+package src;
+
 import javax.swing.*;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
@@ -102,7 +104,7 @@ public class LoginPage extends JPanel {
         this.add(centerWrapper, BorderLayout.CENTER);
     }
 
-    private void performLogin(JTextField usernameField, JPasswordField passwordField) {
+    private void    performLogin(JTextField usernameField, JPasswordField passwordField) {
         if (failedAttempts >= 3) {
             showErrorState(true);
             return;
