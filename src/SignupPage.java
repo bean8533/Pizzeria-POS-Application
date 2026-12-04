@@ -17,8 +17,6 @@ import java.io.IOException;
 
 public class SignupPage extends JPanel {
 
-    private final File databaseFile = new File("database/accounts.txt");
-
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JTextField nameField;
@@ -347,7 +345,7 @@ public class SignupPage extends JPanel {
     }
 
     private boolean phoneExists(String phoneNumber) {
-        try (BufferedReader br = new BufferedReader(new FileReader(databaseFile))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(AccountDatabase.getDatabaseFile()))) {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] parts = line.split(",");
@@ -362,7 +360,7 @@ public class SignupPage extends JPanel {
     }
 
     private void writeAccountToFile(String phoneNumber, String password, String name, String address) {
-        try (FileWriter fw = new FileWriter(databaseFile, true)) {
+        try (FileWriter fw = new FileWriter(AccountDatabase.getDatabaseFile(), true)) {
             fw.write(phoneNumber + "," + password + "," + name + "," + address + "\n");
         } catch (IOException e) {
             e.printStackTrace();

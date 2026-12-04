@@ -2,7 +2,7 @@ package src;
 
 import java.awt.*;
 import java.io.File;
-import java.io.IOException;
+import java.io.InputStream;
 
 public class Theme {
     // Colors
@@ -19,40 +19,34 @@ public class Theme {
     public static Font Plantin;
 
     static {
-        try {
-            File fontFile = new File("fonts/CanvaSans.ttf");
-            Font customFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+        CanvaSans = loadFont("fonts/CanvaSans.ttf");
+        CanvaSansBold = loadFont("fonts/CanvaSansBold.ttf");
+        Plantin = loadFont("fonts/Plantin.TTF", "fonts/Plantin.ttf");
+    }
 
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(customFont);
-
-            CanvaSans = customFont.deriveFont(24f);
-
-            fontFile = new File("fonts/CanvaSansBold.ttf");
-            try {
-                customFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
-            } catch (FontFormatException | IOException ex) {
-                throw new RuntimeException(ex);
+    private static Font loadFont(String... paths) {
+        for (String path : paths) {
+            try (InputStream is = Theme.class.getResourceAsStream("/" + path)) {
+                if (is != null) {
+                    Font customFont = Font.createFont(Font.TRUETYPE_FONT, is);
+                    GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(customFont);
+                    return customFont.deriveFont(24f);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
 
-            GraphicsEnvironment ge2 = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge2.registerFont(customFont);
-
-            CanvaSansBold = customFont.deriveFont(24f);
-
-            fontFile = new File("fonts/Plantin.ttf");
-            try {
-                customFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
-            } catch (FontFormatException | IOException ex) {
-                throw new RuntimeException(ex);
+            File fontFile = new File(path);
+            if (fontFile.exists()) {
+                try {
+                    Font customFont = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+                    GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(customFont);
+                    return customFont.deriveFont(24f);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
             }
-
-            GraphicsEnvironment ge3 = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge3.registerFont(customFont);
-
-            Plantin = customFont.deriveFont(24f);
-        } catch (Exception e) {
-            e.printStackTrace();
         }
+        return new Font("SansSerif", Font.PLAIN, 24);
     }
 }

@@ -14,7 +14,6 @@ import java.io.FileReader;
 public class LoginPage extends JPanel {
 
     private int failedAttempts = 0;
-    private final File databaseFile = new File("database/accounts.txt");
 
     private JPanel errorPanel;
     private JLabel errorLabel;
@@ -146,7 +145,7 @@ public class LoginPage extends JPanel {
     }
 
     private boolean validateLogin(String phone, String password) {
-        try (BufferedReader br = new BufferedReader(new FileReader(databaseFile))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(AccountDatabase.getDatabaseFile()))) {
             String line;
 
             while ((line = br.readLine()) != null) {
